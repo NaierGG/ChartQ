@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { ActivityIndicator, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { ActivityIndicator, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut, runOnJS } from 'react-native-reanimated';
@@ -29,6 +29,19 @@ export function PlayScreen() {
     changeDifficulty,
   } = useGameSession();
   const chartHeight = Math.max(238, Math.min(345, windowHeight * 0.37));
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
+      if (event.key.toLowerCase() === 'b') submitPrediction('BUY');
+      if (event.key.toLowerCase() === 's') submitPrediction('SELL');
+      if (event.key === 'ArrowUp') nextRound();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [nextRound, submitPrediction]);
 
   const swipe = useMemo(
     () => Gesture.Pan()
@@ -129,6 +142,7 @@ export function PlayScreen() {
                   <Text style={styles.prompt}>Which way next?</Text>
                   <Text style={styles.promptMeta}>
                     {GAME_CONFIG.difficulty[state.difficulty].horizonDays} trading day horizon
+                    {Platform.OS === 'web' ? '  ·  B / S keyboard shortcuts' : ''}
                   </Text>
                 </View>
                 <View style={styles.rewardPill}>

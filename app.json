@@ -3,6 +3,7 @@
     "name": "ChartQ",
     "slug": "chartq",
     "version": "1.0.0",
+    "description": "ChartQ is a fast historical stock chart prediction game. Read anonymized candlesticks, lock in BUY or SELL, and reveal what happened next.",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
@@ -17,7 +18,12 @@
       "package": "com.chartq.game"
     },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "output": "single",
+      "name": "ChartQ",
+      "shortName": "ChartQ",
+      "themeColor": "#08080C",
+      "backgroundColor": "#08080C"
     }
   }
 }
