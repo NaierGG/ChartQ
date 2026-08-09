@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "ChartQ",
+    "slug": "chartq",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chartq.game"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#09090D"
+      },
+      "package": "com.chartq.game"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
