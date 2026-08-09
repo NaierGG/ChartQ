@@ -151,15 +151,6 @@ export function PlayScreen() {
               </View>
               <View style={styles.predictionButtons}>
                 <PrimaryButton
-                  accessibilityHint="Locks in a prediction that the price will fall"
-                  accessibilityLabel="SELL, predict price down"
-                  icon="trending-down"
-                  label="SELL"
-                  onPress={() => submitPrediction('SELL')}
-                  style={styles.predictionButton}
-                  variant="red"
-                />
-                <PrimaryButton
                   accessibilityHint="Locks in a prediction that the price will rise"
                   accessibilityLabel="BUY, predict price up"
                   icon="trending-up"
@@ -167,6 +158,15 @@ export function PlayScreen() {
                   onPress={() => submitPrediction('BUY')}
                   style={styles.predictionButton}
                   variant="green"
+                />
+                <PrimaryButton
+                  accessibilityHint="Locks in a prediction that the price will fall"
+                  accessibilityLabel="SELL, predict price down"
+                  icon="trending-down"
+                  label="SELL"
+                  onPress={() => submitPrediction('SELL')}
+                  style={styles.predictionButton}
+                  variant="red"
                 />
               </View>
             </Animated.View>
